@@ -43,23 +43,54 @@ def main():
                print("Post id (press Enter for all posts):")
                id=input().strip()
                if not id:
-                   data=list_posts()
-               else:
+                   total,data=list_posts()
+                   print(f"Total posts: {total} . The first five posts are:")
+                   for post in data:
+                       print(f" - {post['title']}")
+               if id.isdigit() and 1 <= int(id) <= 100:
                    data=get_post(id)
-                       
+                   print(data)
+               else:
+                   print(f"Invalid post {id}. Please enter a number between 1 and 100.")
            case "POST":
-                print("enter the title")
-                title=input().strip()
-                print("enter the body")
-                body=input().strip()
-                print=("enter the user id")
-                userId=input().strip()
-                create_post(title,body,userId) 
+               while True:
+                 title = input("Title: ").strip()
 
+                 if not title:
+                  print("  title can't be empty")
+                 else:
+                   break
+               while True:
+                 body = input("Body: ").strip()
+                 if not body:
+                  print("  body can't be empty")
+                 else:
+                   break
+
+               while True:
+                 userId = input("User id: ").strip()
+
+                 if not userId.isdigit() or int(userId) <= 100:
+                   print("user id must be a whole number above 100 ")
+                 else:
+                  userId = int(userId)
+                 break
+
+               data = create_post(title, body, userId)
+ 
+               print(f"Created post {data['id']} (status 201).")
+               print(f"Post {data['id']} by user {data['userId']}")
+               print(f"Title: {data['title']}{data['body']}{data['userId']}")
            case "DELETE":
-              id=input("Post id to delete")
+              while True:
+                id=input("Post id to delete").strip()
+                if not id.isdigit() or int(id) <= 0:
+                   print("post id must be a whole number above 0")
+                else:   
+                  break
               delete_post(id)
-
+              print(f"Deleted post {id} (status 200).")
+              print("Note: JSONPlaceholder only pretends. GET it again and it's still there.")
            case "Q":
                quit=True
                print("Bye!")
