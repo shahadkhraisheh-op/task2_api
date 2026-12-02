@@ -36,7 +36,7 @@ def delete_post(id):
 def main():
     quit=False
     while(not quit):
-       print("type one of the request method \ GET \ POST \ DELETE \ Q for quit")
+       print("type one of the request method / GET / POST / DELETE / Q for quit")
        choosenRequst=input().strip().upper()
        match choosenRequst:
            case "GET":
